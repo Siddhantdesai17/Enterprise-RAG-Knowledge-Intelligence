@@ -41,7 +41,7 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
+        if (error.response && error.response.status === 401) {
             clearAccessToken()
 
             if (typeof window !== 'undefined') {
@@ -254,15 +254,15 @@ export const streamChatQuestion = async(
 
     const token = getAccessToken()
 
-const response = await fetch('/api/v1/chat/stream', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'text/event-stream',
-        ...(token ? {
-            Authorization: `Bearer ${token}`,
-        } : {}),
-    },
+    const response = await fetch('/api/v1/chat/stream', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'text/event-stream',
+            ...(token ? {
+                Authorization: `Bearer ${token}`,
+            } : {}),
+        },
         body: JSON.stringify(payload),
         signal,
     })
@@ -324,10 +324,12 @@ const response = await fetch('/api/v1/chat/stream', {
             const parsedData = JSON.parse(data)
 
             // Notify Chat.jsx about the received event.
-            onEvent && onEvent({
-                event: eventName,
-                data: parsedData,
-            })
+            if (typeof onEvent === 'function') {
+                onEvent({
+                    event: eventName,
+                    data: parsedData,
+                })
+            }
 
             if (eventName === 'error') {
                 throw new Error(
