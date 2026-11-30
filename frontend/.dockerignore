@@ -1,10 +1,13 @@
-
-node_modules/
+﻿node_modules/
 dist/
 .git/
 .vscode/
 .idea/
-*.log
+
 .env
 .env.*
 !.env.example
+
+*.log
+coverage/
+.nyc_output/
