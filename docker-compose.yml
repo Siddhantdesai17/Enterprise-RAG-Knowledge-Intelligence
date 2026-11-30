@@ -1,0 +1,84 @@
+
+services:
+
+  enterprise-rag-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: enterprise-rag-backend:1.0.0
+    container_name: enterprise-rag-backend
+
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env.docker
+
+    ports:
+      - "127.0.0.1:8001:8001"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    volumes:
+      - ./data/chroma:/app/data/chroma
+      - ./data/uploads:/app/data/uploads
+      - ./data/processed:/app/data/processed
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+    networks:
+      - enterprise-rag-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+  enterprise-rag-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: enterprise-rag-frontend:1.0.0
+    container_name: enterprise-rag-frontend
+
+    restart: unless-stopped
+    init: true
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      enterprise-rag-backend:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+    networks:
+      - enterprise-rag-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+networks:
+  enterprise-rag-network:
+    name: enterprise-rag-compose-network
+    driver: bridge

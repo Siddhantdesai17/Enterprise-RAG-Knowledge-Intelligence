@@ -1,0 +1,42 @@
+[{
+        "id": "RAG-001",
+        "question": "What are the different types of queues?",
+        "reference_answer": "The four types of queues are Simple Queue, Circular Queue, Priority Queue, and Double Ended Queue (Deque).",
+        "relevant_chunk_ids": [
+            "CHUNK-83E052B7EC73"
+        ]
+    },
+    {
+        "id": "RAG-002",
+        "question": "What is a circular queue and what is its main advantage over a simple queue?",
+        "reference_answer": "A circular queue is a queue in which the last position is connected back to the first position, forming a circular structure. Its main advantage over a simple queue is better memory utilization because empty positions at the beginning can be reused.",
+        "relevant_chunk_ids": [
+            "CHUNK-DF667F9364D9"
+        ]
+    },
+    {
+        "id": "RAG-003",
+        "question": "Explain the basic operations of a circular queue.",
+        "reference_answer": "Circular queue operations include checking whether the queue is empty or full, inserting elements, and deleting elements. The front and rear positions are updated circularly so that available array positions can be reused.",
+        "relevant_chunk_ids": [
+            "CHUNK-C79B68343F8C",
+            "CHUNK-404C995F7711"
+        ]
+    },
+    {
+        "id": "RAG-004",
+        "question": "What are the applications of a circular queue?",
+        "reference_answer": "Applications of a circular queue include CPU scheduling, memory management, and traffic management.",
+        "relevant_chunk_ids": [
+            "CHUNK-5829C841D264"
+        ]
+    },
+    {
+        "id": "RAG-005",
+        "question": "What is a priority queue?",
+        "reference_answer": "A priority queue is a special type of queue in which each element is associated with a priority and elements are served according to their priority.",
+        "relevant_chunk_ids": [
+            "CHUNK-9CD3FF5F0860"
+        ]
+    }
+]
