@@ -333,7 +333,7 @@ export default function Evaluation() {
 
   useEffect(() => {
     refreshData()
-  }, [])
+}, [refreshData])
 
 
   const handleRunBenchmark = async () => {
@@ -417,7 +417,6 @@ export default function Evaluation() {
     ? Number(selectedRun.retrieval_hit_rate || 0) * 100
     : null
 
-  const averageLatency = selectedRun?.average_latency_seconds ?? null
 
 
   return (

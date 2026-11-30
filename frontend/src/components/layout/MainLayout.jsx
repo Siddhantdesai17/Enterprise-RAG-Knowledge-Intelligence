@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { Bell, UserCircle } from 'lucide-react'
 
 import Sidebar from './Sidebar'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 
 export default function MainLayout() {
   const { user } = useAuth()

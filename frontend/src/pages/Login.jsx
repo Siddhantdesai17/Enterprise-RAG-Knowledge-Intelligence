@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { BrainCircuit, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth()
